@@ -159,3 +159,10 @@ output { color: var(--accent); }
 .leaderboard a:hover { color: var(--accent); }
 #leaderboard { overflow-x: auto; }
 .leaderboard .badge, .leaderboard td:last-child { white-space: nowrap; }
+
+/* Fee example */
+.fee-example { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 12px 0 8px; }
+.fee-example h3 { margin: 0 0 10px; font-size: 16px; }
+.fee-example table { width: 100%; }
+.fee-example td:last-child, .fee-example th:last-child { text-align: right; white-space: nowrap; }
+.fee-example tr.total td { font-weight: 800; color: var(--text); border-top: 2px solid var(--line); }
