@@ -147,3 +147,15 @@ output { color: var(--accent); }
 .faq p { margin: 10px 0 0; color: var(--muted); line-height: 1.55; }
 .swipe-hint { display: none; color: var(--muted); font-size: 13px; margin: 0 0 6px; }
 @media (max-width: 820px) { .swipe-hint { display: block; } .flow { padding: 12px; } }
+
+/* Pay-it-forward perks and leaderboard */
+.perks { background: rgba(109, 77, 255, 0.06); border: 1px solid rgba(109, 77, 255, 0.25); border-radius: 12px; padding: 14px 18px; margin: 16px 0; }
+.perks h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent-2); }
+.perks ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); line-height: 1.45; font-size: 14px; }
+.perks strong { color: var(--text); }
+.leaderboard { width: 100%; }
+.leaderboard td:first-child { color: var(--muted); width: 2em; }
+.leaderboard a { color: var(--text); font-weight: 700; text-decoration: none; }
+.leaderboard a:hover { color: var(--accent); }
+#leaderboard { overflow-x: auto; }
+.leaderboard .badge, .leaderboard td:last-child { white-space: nowrap; }

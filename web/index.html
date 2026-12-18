@@ -95,8 +95,17 @@
         </label>
         <label><span>Pay it forward: <output id="share-out">0%</output> of your creator fee</span>
           <input type="range" name="share" min="0" max="100" value="0">
-          <small>Goes to the Forward Fund. Earns a contributor badge and makes you eligible for matched grants. You can change it later.</small>
+          <small>Goes to the Forward Fund on every trade. Optional, and you can change it later.</small>
         </label>
+        <div class="perks">
+          <h3>Why pay it forward?</h3>
+          <ul>
+            <li><strong>Contributor badge</strong> on your token everywhere it's listed.</li>
+            <li><strong>A spot on the Forward Board</strong> leaderboard, ranked by how much you've paid forward.</li>
+            <li><strong>Featured in Pay Forward campaigns</strong> on X and Telegram.</li>
+            <li><strong>Eligible for matched grants</strong> from the Forward Fund. The team sets the matching terms.</li>
+          </ul>
+        </div>
         <label>First buy (ETH, optional) <input name="firstBuy" type="number" min="0" step="0.001" placeholder="0"></label>
         <p class="fineprint">Your first buy uses the same curve price as everyone else. Pay Forward doesn't support bundled or hidden launch buys.</p>
         <button class="btn" type="submit">Launch</button>
@@ -157,7 +166,7 @@
           <ol>
             <li><strong>Launch for free.</strong> Pick a name, ticker and your creator fee (0–0.50%). You only pay network gas.</li>
             <li><strong>Earn on every trade.</strong> Your fee builds up on the Creators page. Claim it whenever you like.</li>
-            <li><strong>Pay it forward if you want.</strong> Send part of your fee to the Forward Fund to get a contributor badge and qualify for matched grants.</li>
+            <li><strong>Pay it forward if you want.</strong> Send part of your fee to the Forward Fund. See the perks below.</li>
           </ol>
         </div>
         <div class="card">
@@ -168,6 +177,16 @@
             <li><strong>Graduation.</strong> When 800M tokens have sold, the curve closes and the token moves to a DEX with locked liquidity.</li>
           </ol>
         </div>
+      </div>
+
+      <div class="perks">
+        <h3>Why pay it forward?</h3>
+        <ul>
+          <li><strong>Contributor badge</strong> on your token everywhere it's listed.</li>
+          <li><strong>A spot on the Forward Board</strong> leaderboard, ranked by how much you've paid forward.</li>
+          <li><strong>Featured in Pay Forward campaigns</strong> on X and Telegram.</li>
+          <li><strong>Eligible for matched grants</strong> from the Forward Fund. The team sets the matching terms.</li>
+        </ul>
       </div>
 
       <h2 class="section-title">Common questions</h2>
@@ -186,6 +205,9 @@
       <h1>Forward Board</h1>
       <p class="muted">Every number is read live from the contracts.</p>
       <div class="stats big" id="board-stats"></div>
+      <h2 class="section-title">Top contributors</h2>
+      <p class="muted">Projects ranked by how much of their creator fee they've paid forward into the Forward Fund.</p>
+      <div id="leaderboard"></div>
       <p class="fineprint">Buybacks don't guarantee price appreciation. The mechanism is public and verifiable, not a promise of returns.</p>
     </section>
 

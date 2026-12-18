@@ -107,7 +107,7 @@ function route() {
   document.querySelectorAll(".topbar nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#/${name}`));
   window.scrollTo(0, 0);
 
-  const views = { home: renderHome, tokens: renderTokens, token: () => renderToken(arg), board: renderBoard, creator: renderCreator, launch: () => {}, how: () => {} };
+  const views = { home: renderHome, tokens: renderTokens, token: () => renderToken(arg), board: () => Promise.all([renderBoard(), renderLeaderboard()]), creator: renderCreator, launch: () => {}, how: () => {} };
   Promise.resolve((views[name] || renderHome)()).catch((e) => console.error(e));
 }
 
@@ -163,6 +163,30 @@ async function renderBoard() {
     stat("Grants made", n.grants.toString()) +
     stat("Tokens launched", n.count.toString()) +
     stat("PAYF burned", fmtTokens(n.burned));
+}
+
+async function renderLeaderboard() {
+  const el = $("#leaderboard");
+  if (!deployed) {
+    el.innerHTML = `<p class="empty">The leaderboard goes live once the contracts are deployed.</p>`;
+    return;
+  }
+  el.innerHTML = `<p class="muted">Loading…</p>`;
+  const addrs = await launchpad().tokensPage(0, 500);
+  const all = await Promise.all(addrs.map((a) => tokenSummary(a).catch(() => null)));
+  const rows = all
+    .filter((t) => t && (t.curve.forwardedEth > 0n || t.curve.forwardShareBps > 0))
+    .sort((a, b) => (b.curve.forwardedEth > a.curve.forwardedEth ? 1 : b.curve.forwardedEth < a.curve.forwardedEth ? -1 : 0))
+    .slice(0, 20);
+  if (!rows.length) {
+    el.innerHTML = `<p class="empty">No one has paid forward yet. <a href="#/launch">Launch a token</a> and be the first.</p>`;
+    return;
+  }
+  el.innerHTML = `<table class="compare leaderboard"><thead><tr><th>#</th><th>Project</th><th>Share paid forward</th><th>Paid forward so far</th></tr></thead><tbody>${rows
+    .map(
+      (t, i) => `<tr><td>${i + 1}</td><td><a href="#/token/${t.addr}">${esc(t.name)}</a> <span class="muted">$${esc(t.symbol)}</span></td><td><span class="badge">Pays forward ${pct(t.curve.forwardShareBps)}</span></td><td>${fmtEth(t.curve.forwardedEth)}</td></tr>`
+    )
+    .join("")}</tbody></table>`;
 }
 
 async function tokenSummary(addr) {
