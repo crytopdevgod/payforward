@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pay Forward — Launch. Trade. Pay it forward.</title>
+  <meta name="description" content="A low-fee launchpad on Robinhood Chain where every trade funds the next generation of projects.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%23d63a18' stroke-width='5'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand"><span class="ring" aria-hidden="true"></span>Pay Forward</a>
+    <nav>
+      <a href="#/how">How it works</a>
+      <a href="#/tokens">Tokens</a>
+      <a href="#/launch">Launch</a>
+      <a href="#/board">Forward Board</a>
+      <a href="#/creator">Creators</a>
+    </nav>
+    <button id="connect" class="btn small">Connect wallet</button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main id="app">
+    <!-- Home -->
+    <section data-route="home">
+      <div class="hero">
+        <p class="eyebrow">On Robinhood Chain</p>
+        <h1>Launch. Trade.<br><span class="accent">Pay it forward.</span></h1>
+        <p class="lead">Free launches and 0.30% protocol fees. Every trade funds PAYF buybacks and a public Forward Fund that pays for the next projects.</p>
+        <div class="cta">
+          <a href="#/launch" class="btn">Launch a token</a>
+          <a href="#/how" class="btn ghost">How it works</a>
+        </div>
+      </div>
+
+      <div class="stats" id="home-stats"></div>
+
+      <h2 class="section-title">Where every fee goes</h2>
+      <div class="split">
+        <div class="split-item burn"><span class="pct">50%</span><h3>PAYF buy-and-burn</h3><p>Bought on the open market in batches, then burned. Every buy is on-chain.</p></div>
+        <div class="split-item fund"><span class="pct">30%</span><h3>Forward Fund</h3><p>Grants and bounties for new projects, paid out per milestone by the team multisig.</p></div>
+        <div class="split-item ops"><span class="pct">20%</span><h3>Operations</h3><p>Hosting, development and security, so the platform never has to sell tokens to run.</p></div>
+      </div>
+
+      <h2 class="section-title">Fees, side by side</h2>
+      <table class="compare">
+        <thead><tr><th></th><th>Pay Forward</th><th>Pump-style launchpads</th></tr></thead>
+        <tbody>
+          <tr><td>Launch cost</td><td>Free (gas only)</td><td>Free (gas only)</td></tr>
+          <tr><td>Protocol fee</td><td>0.30%</td><td>Higher; check each platform</td></tr>
+          <tr><td>Creator fee</td><td>0–0.50%, set by the creator</td><td>Set by the platform</td></tr>
+          <tr><td>Total fee cap</td><td>0.80%</td><td>—</td></tr>
+          <tr><td>Where fees go</td><td>Buyback, new projects, operations — all public</td><td>The platform</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="section-title">Built to be trusted</h2>
+      <ul class="trust">
+        <li><strong>No owner access to curve funds.</strong> The team multisig can't touch any token's ETH or tokens.</li>
+        <li><strong>Fees fixed at launch.</strong> A token's creator fee can't be raised later.</li>
+        <li><strong>Liquidity locked.</strong> At graduation, LP tokens go to the dead address.</li>
+        <li><strong>Team tokens vest.</strong> Team wallets and vesting contracts are listed below.</li>
+      </ul>
+      <div id="team"></div>
+    </section>
+
+    <!-- Tokens -->
+    <section data-route="tokens" hidden>
+      <h1>Tokens</h1>
+      <p class="muted">Newest first. Tokens graduate to DEX liquidity when 800M of their 1B supply has been bought.</p>
+      <div id="token-list" class="token-grid"></div>
+      <button id="more" class="btn ghost" hidden>Load more</button>
+    </section>
+
+    <!-- Token detail -->
+    <section data-route="token" hidden>
+      <a href="#/tokens" class="back">← All tokens</a>
+      <div id="token-detail"></div>
+    </section>
+
+    <!-- Launch -->
+    <section data-route="launch" hidden>
+      <h1>Launch a token</h1>
+      <p class="muted">Free apart from gas. 1,000,000,000 supply: 800M sold on the curve, 200M added to DEX liquidity at graduation.</p>
+      <form id="launch-form" class="card form">
+        <label>Name <input name="name" required maxlength="32" placeholder="Forward Frog"></label>
+        <label>Ticker <input name="symbol" required maxlength="10" placeholder="FROG"></label>
+        <label>Metadata link <input name="uri" placeholder="ipfs://… or https://… (image, description, socials)"></label>
+        <label><span>Creator fee: <output id="fee-out">0.25%</output></span>
+          <input type="range" name="fee" min="0" max="50" value="25">
+          <small>Paid to you on every trade of your token, on top of the 0.30% protocol fee. Fixed once launched.</small>
+        </label>
+        <label><span>Pay it forward: <output id="share-out">0%</output> of your creator fee</span>
+          <input type="range" name="share" min="0" max="100" value="0">
+          <small>Goes to the Forward Fund. Earns a contributor badge and makes you eligible for matched grants. You can change it later.</small>
+        </label>
+        <label>First buy (ETH, optional) <input name="firstBuy" type="number" min="0" step="0.001" placeholder="0"></label>
+        <p class="fineprint">Your first buy uses the same curve price as everyone else. Pay Forward doesn't support bundled or hidden launch buys.</p>
+        <button class="btn" type="submit">Launch</button>
+        <p id="launch-status" class="status"></p>
+      </form>
+    </section>
+
+    <!-- How it works -->
+    <section data-route="how" hidden>
+      <h1>How it works</h1>
+      <p class="lead">Anyone can launch a token for free. Every trade pays a small fee, and that fee pays for the next generation of projects.</p>
+
+      <p class="swipe-hint">Swipe the chart sideways to see all of it.</p>
+      <figure class="flow">
+        <svg viewBox="0 0 1000 600" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">How Pay Forward works</title>
+          <desc id="flow-desc">A token launches for free and trades on a bonding curve. When 800 million tokens have sold, it moves to a DEX with locked liquidity. Every trade pays a fee: 50% buys and burns PAYF, 30% goes to the Forward Fund, 20% runs the platform, and the creator fee goes to the creator. The Forward Fund pays grants to new projects, which launch on Pay Forward.</desc>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fc-head"/></marker>
+          </defs>
+
+          <text x="20" y="34" class="fc-lane">A TOKEN'S LIFE</text>
+          <g class="fc-node"><rect x="20" y="52" width="200" height="88" rx="14"/><text x="40" y="84" class="fc-step">1</text><text x="40" y="108" class="fc-t">Launch for free</text><text x="40" y="128" class="fc-s">Creator pays gas only</text></g>
+          <g class="fc-node"><rect x="270" y="52" width="200" height="88" rx="14"/><text x="290" y="84" class="fc-step">2</text><text x="290" y="108" class="fc-t">Trade on the curve</text><text x="290" y="128" class="fc-s">Price rises as people buy</text></g>
+          <g class="fc-node"><rect x="520" y="52" width="200" height="88" rx="14"/><text x="540" y="84" class="fc-step">3</text><text x="540" y="108" class="fc-t">Curve sells out</text><text x="540" y="128" class="fc-s">800M of 1B tokens bought</text></g>
+          <g class="fc-node fc-main"><rect x="770" y="52" width="210" height="88" rx="14"/><text x="790" y="84" class="fc-step">4</text><text x="790" y="108" class="fc-t">Graduates to a DEX</text><text x="790" y="128" class="fc-s">Liquidity locked forever</text></g>
+          <path d="M220 96H266" class="fc-line" marker-end="url(#arr)"/>
+          <path d="M470 96H516" class="fc-line" marker-end="url(#arr)"/>
+          <path d="M720 96H766" class="fc-line" marker-end="url(#arr)"/>
+
+          <path d="M370 140V226" class="fc-line" marker-end="url(#arr)"/>
+          <text x="382" y="190" class="fc-s">every buy and sell</text>
+          <g class="fc-node fc-fee"><rect x="230" y="230" width="280" height="76" rx="14"/><text x="250" y="262" class="fc-t">Each trade pays a fee</text><text x="250" y="284" class="fc-s">0.30% platform + 0–0.50% creator</text></g>
+
+          <path d="M370 306V350M150 350H845M150 350V396M365 350V396M605 350V396M845 350V396" class="fc-line"/>
+          <path d="M150 386V396" class="fc-line" marker-end="url(#arr)"/>
+          <path d="M365 386V396" class="fc-line" marker-end="url(#arr)"/>
+          <path d="M605 386V396" class="fc-line" marker-end="url(#arr)"/>
+          <path d="M845 386V396" class="fc-line" marker-end="url(#arr)"/>
+
+          <text x="40" y="384" class="fc-lane">WHERE THE FEE GOES</text>
+          <g class="fc-node fc-fund"><rect x="40" y="400" width="220" height="88" rx="14"/><text x="60" y="432" class="fc-pct">30%</text><text x="60" y="456" class="fc-t">Forward Fund</text><text x="60" y="476" class="fc-s">Grants for new projects</text></g>
+          <g class="fc-node fc-burn"><rect x="270" y="400" width="190" height="88" rx="14"/><text x="290" y="432" class="fc-pct">50%</text><text x="290" y="456" class="fc-t">Buy and burn PAYF</text><text x="290" y="476" class="fc-s">Bought, then destroyed</text></g>
+          <g class="fc-node"><rect x="490" y="400" width="232" height="88" rx="14"/><text x="510" y="432" class="fc-pct">20%</text><text x="510" y="456" class="fc-t">Operations</text><text x="510" y="476" class="fc-s">Keeps the platform running</text></g>
+          <g class="fc-node"><rect x="750" y="400" width="210" height="88" rx="14"/><text x="770" y="432" class="fc-pct fc-dim">0–0.50%</text><text x="770" y="456" class="fc-t">Creator fee</text><text x="770" y="476" class="fc-s">Goes to the creator</text></g>
+
+          <path d="M40 444H14V96H16" class="fc-line fc-loop" marker-end="url(#arr)"/>
+          <text x="-245" y="30" transform="rotate(-90)" class="fc-loop-label" text-anchor="middle">grants pay for the next launches</text>
+
+          <path d="M855 488V548H150V492" class="fc-line fc-dash" marker-end="url(#arr)"/>
+          <text x="500" y="572" text-anchor="middle" class="fc-s">Creators can choose to pay part of their fee forward into the fund</text>
+        </svg>
+      </figure>
+
+      <div class="how-grid">
+        <div class="card">
+          <h2>For creators</h2>
+          <ol>
+            <li><strong>Launch for free.</strong> Pick a name, ticker and your creator fee (0–0.50%). You only pay network gas.</li>
+            <li><strong>Earn on every trade.</strong> Your fee builds up on the Creators page. Claim it whenever you like.</li>
+            <li><strong>Pay it forward if you want.</strong> Send part of your fee to the Forward Fund to get a contributor badge and qualify for matched grants.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h2>For traders</h2>
+          <ol>
+            <li><strong>Buy on the curve.</strong> Price starts low and rises as more tokens are bought. Selling moves it back down.</li>
+            <li><strong>Pay low fees.</strong> 0.30% to the platform plus the creator's fee. The total is never more than 0.80%.</li>
+            <li><strong>Graduation.</strong> When 800M tokens have sold, the curve closes and the token moves to a DEX with locked liquidity.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2 class="section-title">Common questions</h2>
+      <div class="faq">
+        <details><summary>What is a bonding curve?</summary><p>A price formula built into the contract. There's no order book: you always buy from and sell to the contract, and each buy nudges the price up while each sell nudges it down.</p></details>
+        <details><summary>What happens at graduation?</summary><p>The ETH raised plus the remaining 200M tokens become trading liquidity on a DEX. The liquidity tokens are sent to a dead address, so nobody can pull the liquidity.</p></details>
+        <details><summary>Can the team take the money in a curve?</summary><p>No. The contracts give the team no way to move a curve's ETH or tokens, change a token's fees after launch, or stop anyone selling.</p></details>
+        <details><summary>How does the Forward Fund pay out?</summary><p>Projects apply in public. Grants are approved by the team multisig and paid one milestone at a time, and no single grant can be more than 10% of the fund. Every payment is on-chain and shows on the Forward Board.</p></details>
+        <details><summary>Does the buyback make PAYF go up?</summary><p>Not necessarily. Buybacks add buying pressure, but price also depends on supply, liquidity and sellers. The mechanism is public, but it isn't a promise of returns.</p></details>
+        <details><summary>Is Pay Forward part of Robinhood?</summary><p>No. Pay Forward runs on Robinhood Chain, a public blockchain, but isn't affiliated with Robinhood Markets.</p></details>
+      </div>
+    </section>
+
+    <!-- Forward Board -->
+    <section data-route="board" hidden>
+      <h1>Forward Board</h1>
+      <p class="muted">Every number is read live from the contracts.</p>
+      <div class="stats big" id="board-stats"></div>
+      <p class="fineprint">Buybacks don't guarantee price appreciation. The mechanism is public and verifiable, not a promise of returns.</p>
+    </section>
+
+    <!-- Creators -->
+    <section data-route="creator" hidden>
+      <h1>Creator earnings</h1>
+      <div class="card" id="creator-card"><p class="muted">Connect your wallet to see fees owed to you.</p></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Pay Forward · Robinhood Chain</span>
+    <span class="muted">Not affiliated with Robinhood Markets. Trading tokens is risky.</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
